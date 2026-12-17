@@ -3,9 +3,9 @@
 A concept sneaker store rebuilt on the same structure as the **Burak** restaurant project from the MIT-A12 course
 (React + TypeScript, Redux Toolkit, MUI, Swiper). Study project: nothing is sold and no payment is taken.
 
-Burak restoran loyihasining tuzilishida qayta qurilgan krossovka do'koni. O'quv loyihasi: hech narsa sotilmaydi.
+## Getting started
 
-## Run / Ishga tushirish
+Node 18 or newer is required (tested on Node 22).
 
 ```bash
 yarn install
@@ -28,7 +28,7 @@ yarn build
 | UserPage + Settings | same, saved in the browser |
 | HelpPage (Terms / FAQ / Contact) | same, contact form is demo only |
 
-## What works / Nima ishlaydi
+## Features
 
 - Basket in Redux: add with a size, +/−, remove, clear, delivery free over $150
 - Demo login (nickname only): unlocks Orders and My Page
@@ -53,6 +53,11 @@ src/
 ```
 
 To add a product: put photos in `public/shoes/<id>/1.webp, 2.webp …` and add one entry to `src/lib/data/products.ts`.
+
+## Backend
+
+The API lives in [maison-sillage-backend](https://github.com/mipuxen/maison-sillage-backend/tree/develop)
+(Express + TypeScript + MongoDB). The frontend still uses local Redux data and will be connected step by step.
 
 ## Credits
 
