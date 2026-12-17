@@ -1,3 +1,5 @@
+import { asset } from "./products";
+
 // "Drops" bo'limi uchun (Burak'dagi Events) / For the "Drops" section (Burak's Events)
 
 export const plans = [
@@ -7,7 +9,7 @@ export const plans = [
     author: "Sillage Studio",
     date: "Every Friday",
     location: "Seoul, Seongsu",
-    img: "/shoes/nike-p6000-bronze/2.webp",
+    img: asset("/shoes/nike-p6000-bronze/2.webp"),
   },
   {
     title: "Runner Week",
@@ -15,7 +17,7 @@ export const plans = [
     author: "Sillage Studio",
     date: "Dec 22 – 28",
     location: "Seoul, Seongsu",
-    img: "/shoes/nb-204l/2.webp",
+    img: asset("/shoes/nb-204l/2.webp"),
   },
   {
     title: "Court Classics",
@@ -23,7 +25,7 @@ export const plans = [
     author: "Sillage Studio",
     date: "Jan 5",
     location: "Busan, Jeonpo",
-    img: "/shoes/nike-dunk-low/2.webp",
+    img: asset("/shoes/nike-dunk-low/2.webp"),
   },
   {
     title: "Leather Care Night",
@@ -31,6 +33,6 @@ export const plans = [
     author: "Sillage Studio",
     date: "Jan 16",
     location: "Seoul, Seongsu",
-    img: "/shoes/nike-cortez/3.webp",
+    img: asset("/shoes/nike-cortez/3.webp"),
   },
 ];

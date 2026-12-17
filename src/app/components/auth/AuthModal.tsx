@@ -3,6 +3,7 @@ import { Box, Button, Fade, Modal, Stack } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useAppDispatch } from "../../hooks";
 import { login } from "../../slices/memberSlice";
+import { imageUrl } from "../../../lib/data/products";
 
 interface AuthModalProps {
   open: boolean;
@@ -38,7 +39,7 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
             <CloseIcon fontSize="small" />
           </button>
           <Box className="auth-left">
-            <img src="/shoes/nike-cortez/1.webp" alt="" />
+            <img src={imageUrl("nike-cortez")} alt="" />
           </Box>
           <Stack component="form" className="auth-right" onSubmit={handleSubmit}>
             <span className="auth-kicker">Maison Sillage</span>

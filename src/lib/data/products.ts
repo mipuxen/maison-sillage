@@ -114,7 +114,10 @@ export const productById: Record<string, Product> = Object.fromEntries(
   products.map((p) => [p.id, p]),
 );
 
-export const imageUrl = (id: string, n = 1) => `/shoes/${id}/${n}.webp`;
+// PUBLIC_URL: lokalda "", GitHub Pages'da "/maison-sillage" / "" locally, "/maison-sillage" on GitHub Pages
+export const asset = (path: string) => `${process.env.PUBLIC_URL}${path}`;
+
+export const imageUrl = (id: string, n = 1) => asset(`/shoes/${id}/${n}.webp`);
 
 export const fullName = (p: Product) => `${p.brand} ${p.name}`;
 
