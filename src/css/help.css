@@ -1,0 +1,98 @@
+.help-page {
+  padding: 40px 0 90px;
+}
+
+.help-main-content .MuiTabPanel-root {
+  padding: 30px 0 0;
+}
+
+.rules-frame {
+  padding: 30px 34px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  animation: heroIn 0.45s var(--ease) both;
+}
+
+.rules-frame p {
+  margin: 0 0 14px;
+  line-height: 1.7;
+}
+
+.accordion-menu {
+  gap: 12px;
+}
+
+.accordion-menu .MuiAccordion-root {
+  border: 1px solid var(--line);
+  border-radius: 14px !important;
+  animation: heroIn 0.45s var(--ease) both;
+}
+
+.accordion-menu .MuiAccordion-root::before {
+  display: none;
+}
+
+.accordion-menu .MuiAccordionSummary-root .MuiTypography-root {
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+}
+
+.accordion-menu .MuiAccordionDetails-root .MuiTypography-root {
+  color: var(--ink-soft);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.7;
+}
+
+.admin-letter-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.admin-letter-frame span {
+  font-family: "Roboto Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.admin-letter-frame p {
+  margin: 4px 0 20px;
+  color: var(--ink-soft);
+}
+
+.admin-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.admin-input-box label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-input-box input,
+.admin-input-box textarea {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 14px;
+  font: 15px "Poppins", sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-input-box input {
+  height: 48px;
+}
+
+.admin-input-box textarea {
+  min-height: 140px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.admin-input-box input:focus,
+.admin-input-box textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 162, 107, 0.16);
+}
