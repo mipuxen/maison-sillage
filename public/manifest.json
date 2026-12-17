@@ -1,0 +1,9 @@
+{
+  "short_name": "Sillage",
+  "name": "Maison Sillage",
+  "icons": [{ "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff"
+}

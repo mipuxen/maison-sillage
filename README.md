@@ -1,35 +1,67 @@
-Maison Sillage
+# Maison Sillage · React edition
 
-A concept sneaker boutique on a single page. Sillage (French, n.m.): the trace left behind by something that moves.
+A concept sneaker store rebuilt on the same structure as the **Burak** restaurant project from the MIT-A12 course
+(React + TypeScript, Redux Toolkit, MUI, Swiper). Study project: nothing is sold and no payment is taken.
 
-Fifteen silhouettes rest on a wall of lit shelves, like a quiet gallery after hours. Choose one and the camera moves in: the shoe leaves its shelf and settles on its own page, where you can turn it over, look at it from every angle, choose your size and put it in your bag.
+## Getting started
 
- **Live demo:** https://mipuxen.github.io/maison-sillage/
+Node 18 or newer is required (tested on Node 22).
 
-![Maison Sillage](public/github_desc.png)
+```bash
+yarn install
+yarn start      # http://localhost:3000
+yarn build
+```
 
+## Burak → Sillage
 
-Maison Sillage collection wall
+| Burak | Sillage |
+|---|---|
+| Statistics | Statistics (models, brands, sizes, clients) |
+| PopularDishes | PopularSneakers (most viewed) |
+| NewDishes | NewArrivals ("Fresh on the Wall") |
+| Advertisement (video) | Advertisement (looping photo strip) |
+| ActiveUsers | TopCollectors |
+| Events | Drops (Swiper) |
+| ProductsPage + ChosenProduct | same, with search, sort, category filter, pagination, size picker |
+| OrdersPage (Paused / Process / Finished) | same, working through Redux |
+| UserPage + Settings | same, saved in the browser |
+| HelpPage (Terms / FAQ / Contact) | same, contact form is demo only |
 
-Inside the store
-The wall. Fifteen pairs on lit shelves. Point at a shoe and its shelf glows and its name appears.
-The close-up. Each shoe has its own page with its brand, colour, price and a short story, plus a gallery of up to six angles: side, top, back and sole.
-The bag. Pick an EU size, add the pair, change the quantity or remove it, and see the subtotal. The bag stays where you left it, even after you close the page.
-Three languages. The whole store speaks English, Uzbek and Korean, and remembers the one you chose.
-About and Contact. The idea behind the boutique, who made it, and a place to leave a message.
-Any screen. Designed for both desktop and phone, and usable with a keyboard alone.
-The collection
+## Features
 
-Nike Cortez · Nike Dunk Low · Nike P-6000 (two colourways) · New Balance 204L · New Balance 471 · Lacoste Lerond Set (two colourways) · ASICS Gel-Kahana 8 · ASICS Gel-1130 · Descente Cochiro 25 · Everlast Core · Slazenger Resilient · Sélection Oxford Noir · Sélection Caramel
+- Basket in Redux: add with a size, +/−, remove, clear, delivery free over $150
+- Demo login (nickname only): unlocks Orders and My Page
+- Orders: Order → Paused → Payment → Process → Verify → Finished, cancel while paused
+- Profile edit with photo upload
+- State saved in `localStorage`, so it survives a reload
+- Mobile menu and responsive layout, scroll reveal animations
 
-Credits
+## Structure
 
-Maison Sillage is a concept store made for study: nothing is for sale and checkout is intentionally unavailable. Prices are fictional.
+```
+src/
+  app/
+    components/   headers (HomeNavbar, OtherNavbar, NavMenu, Basket), footer, auth, guard, divider
+    screens/      homePage, productsPage, ordersPage, userPage, helpPage
+    slices/       basketSlice, orderSlice, memberSlice
+    store.ts
+  lib/
+    data/         products, plans, faq, terms, collectors
+    types/        product, order, member
+  css/
+```
 
-Product photos and trademarks (Nike, New Balance, Lacoste, ASICS, Descente, Everlast, Slazenger) belong to their respective owners. This non-commercial project is not affiliated with any of these brands. The Maison Sillage name, its words and its design are original.
+To add a product: put photos in `public/shoes/<id>/1.webp, 2.webp …` and add one entry to `src/lib/data/products.ts`.
 
-Author
+## Backend
 
-Khoshimov Shukhratbek, AI Agentic Software Engineer · github.com/mipuxen
+The API lives in [maison-sillage-backend](https://github.com/mipuxen/maison-sillage-backend/tree/develop)
+(Express + TypeScript + MongoDB). The frontend still uses local Redux data and will be connected step by step.
 
-Code released under the MIT License. The license does not cover the product photos.
+## Credits
+
+Product names, logos and photos belong to their brands and are used here for learning only.
+Structure follows the Burak course project by the MIT-A12 mentors.
+
+Khoshimov Shukhratbek · [github.com/mipuxen](https://github.com/mipuxen)

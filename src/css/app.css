@@ -1,0 +1,138 @@
+/* Umumiy qismlar: login oynasi, login kerak bloki
+   Shared bits: login dialog, login-required block */
+
+.auth-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+.auth-left {
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.auth-left img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  transform: rotate(-8deg);
+}
+
+.auth-right {
+  padding: 40px 36px 32px;
+  gap: 8px;
+}
+
+.auth-kicker {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.auth-right h2 {
+  margin: 0;
+  font-family: "Roboto Serif", Georgia, serif;
+  font-size: 30px;
+}
+
+.auth-right p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-right label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.auth-right input {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 14px;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-right input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 162, 107, 0.18);
+}
+
+.auth-error {
+  min-height: 18px;
+  font-size: 12px;
+  color: #b4533c;
+}
+
+.auth-right small {
+  margin-top: 6px;
+  color: #9a948b;
+  font-size: 12px;
+}
+
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease);
+}
+
+.auth-close:hover {
+  transform: rotate(90deg);
+}
+
+.login-required {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-soft);
+}
+
+.login-required svg {
+  font-size: 40px;
+  color: var(--gold);
+}
+
+/* Sweetalert tugmalari / sweetalert buttons */
+.swal2-popup {
+  font-family: "Poppins", sans-serif !important;
+  border-radius: 16px !important;
+}
+
+@media (max-width: 700px) {
+  .auth-modal {
+    grid-template-columns: 1fr;
+  }
+  .auth-left {
+    display: none;
+  }
+}
