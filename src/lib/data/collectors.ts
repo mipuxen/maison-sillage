@@ -1,51 +1,51 @@
 import { asset } from "./products";
 
 // Burak'dagi "Active Users" o'rniga / Instead of Burak's "Active Users".
-// Eng ko'p pul sarflaganlar bo'yicha tartib / ranked by money spent.
-// Rasm bo'lmasa bosh harf va rang chiziladi / no photo: initials on a colour.
+// Hammasi collector, ba'zilari investor ham / everyone is a collector, some are investors too.
+// Tartib sarflangan pulga qarab avtomatik / order follows money spent automatically.
 
 export interface Collector {
   nick: string;
   spent: number; // USD
   pairs: number;
-  badge?: string;
+  investor?: boolean;
   note: string;
   image?: string;
-  tone: string;
+  tone: string; // rasm bo'lmasa fon rangi / background when there is no photo
 }
 
 export const collectors: Collector[] = [
   {
     nick: "Justin",
-    spent: 12480,
-    pairs: 96,
-    badge: "Investor",
+    spent: 98420,
+    pairs: 642,
+    investor: true,
     note: "First in line for every drop. The biggest wall in our book.",
     image: asset("/img/collectors/justin.webp"),
     tone: "#7d8b74",
   },
   {
     nick: "Martin",
-    spent: 10950,
-    pairs: 84,
-    badge: "Investor",
+    spent: 86750,
+    pairs: 571,
+    investor: true,
     note: "Backed the store from day one and never misses a release.",
     image: asset("/img/collectors/martin.webp"),
     tone: "#c9a26b",
   },
   {
     nick: "Bruce",
-    spent: 4320,
-    pairs: 37,
-    note: "Runner fan, P-6000 in every colour.",
-    // rasm keyin qo'shiladi / photo comes later: /img/collectors/bruce.webp
+    spent: 65300,
+    pairs: 438,
+    note: "Runner fan. Owns the P-6000 in every colour we ever stocked.",
+    image: asset("/img/collectors/bruce.webp"),
     tone: "#232323",
   },
   {
     nick: "Steve",
-    spent: 3870,
-    pairs: 31,
-    note: "Court classics only. Dunk Low on repeat.",
+    spent: 52180,
+    pairs: 351,
+    note: "Court classics only. Dunk Low on repeat since the first drop.",
     image: asset("/img/collectors/steve.webp"),
     tone: "#6c7a96",
   },
