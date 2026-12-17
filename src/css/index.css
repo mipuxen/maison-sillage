@@ -7,21 +7,21 @@
   --gold-deep: #a8834e;
   --cream: #f1e3c8;
   --paper: #ffffff;
-  --paper-alt: #faf9f6; /* ikkinchi darajali fon / secondary background */
-  --soft: #f6f4f0; /* rasm ostidagi fon / photo backdrop */
+  --paper-alt: #edf5fd; /* ikkinchi darajali fon, Burak ko'ki / secondary background, Burak blue */
+  --soft: #edf5fd; /* rasm ostidagi fon / photo backdrop */
   --photo: #ffffff;
-  --photo-tile: #f4f1eb;
-  --line: #ebe6de;
-  --line-soft: #f1ece4;
+  --photo-tile: #edf5fd;
+  --line: #dce8f5;
+  --line-soft: #e3effb;
   --fill: #232323; /* to'q tugma foni / dark filled element */
   --on-fill: #f1e3c8; /* uning ustidagi matn / text on it */
   --band: #232323; /* statistika va reklama tasmasi / stats and ads band */
-  --gold-wash: #fbf6ee;
-  --hero-a: #fbfaf7;
-  --hero-b: #f4f1eb;
-  --disc-1: #fffdf9;
-  --disc-2: #efe4d2;
-  --disc-3: #e3d2b6;
+  --gold-wash: #edf5fd;
+  --hero-a: #ffffff;
+  --hero-b: #f1f1f3;
+  --disc-1: #ffffff;
+  --disc-2: #ececef;
+  --disc-3: #dcdce1;
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
