@@ -7,17 +7,19 @@ import LoginRequired from "../../components/guard/LoginRequired";
 import { useAppSelector } from "../../hooks";
 import { initials } from "../../../lib/format";
 import "../../../css/userPage.css";
+import { useI18n } from "../../../lib/i18n";
 
 interface UserPageProps {
   onLogin: () => void;
 }
 
 export default function UserPage({ onLogin }: UserPageProps) {
+  const { t } = useI18n();
   const member = useAppSelector((s) => s.member.member);
   const orders = useAppSelector((s) => s.order.orders);
 
   if (!member) {
-    return <LoginRequired onLogin={onLogin} text="Log in to open your page." />;
+    return <LoginRequired onLogin={onLogin} text={t("auth.needPage")} />;
   }
 
   // Jami sotib olingan juftlar / total pairs ordered
@@ -32,7 +34,7 @@ export default function UserPage({ onLogin }: UserPageProps) {
         <Stack className="my-page-frame">
           <Stack className="my-page-left">
             <Box display="flex" flexDirection="column">
-              <Box className="menu-name">Modify Member Details</Box>
+              <Box className="menu-name">{t("user.modify")}</Box>
               <Box className="menu-content">
                 <Settings />
               </Box>
@@ -50,17 +52,17 @@ export default function UserPage({ onLogin }: UserPageProps) {
                   )}
                 </div>
                 <span className="order-user-name">{member.nick}</span>
-                <span className="order-user-prof">Member</span>
-                <span className="order-user-prof">{member.address || "No address"}</span>
+                <span className="order-user-prof">{t("ord.member")}</span>
+                <span className="order-user-prof">{member.address || t("user.noAddress")}</span>
               </Box>
               <Stack className="user-stats">
                 <div>
                   <strong>{orders.length}</strong>
-                  <span>Orders</span>
+                  <span>{t("user.orders")}</span>
                 </div>
                 <div>
                   <strong>{pairs}</strong>
-                  <span>Pairs</span>
+                  <span>{t("user.pairs")}</span>
                 </div>
               </Stack>
               <Box className="user-media-box">
@@ -68,7 +70,7 @@ export default function UserPage({ onLogin }: UserPageProps) {
                 <InstagramIcon />
                 <TelegramIcon />
               </Box>
-              <p className="user-desc">{member.desc || "No description"}</p>
+              <p className="user-desc">{member.desc || t("user.noDesc")}</p>
             </Box>
           </Stack>
         </Stack>

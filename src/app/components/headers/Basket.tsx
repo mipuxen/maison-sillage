@@ -12,12 +12,14 @@ import { clearBasket, decrease, increase, removeItem } from "../../slices/basket
 import { createOrder } from "../../slices/orderSlice";
 import { fullName, imageUrl, productById } from "../../../lib/data/products";
 import { basketTotals, money } from "../../../lib/format";
+import { useI18n } from "../../../lib/i18n";
 
 interface BasketProps {
   onLogin: () => void;
 }
 
 export default function Basket({ onLogin }: BasketProps) {
+  const { t } = useI18n();
   const items = useAppSelector((s) => s.basket.items);
   const member = useAppSelector((s) => s.member.member);
   const dispatch = useAppDispatch();
@@ -57,7 +59,7 @@ export default function Basket({ onLogin }: BasketProps) {
       toast: true,
       position: "top-end",
       icon: "success",
-      title: "Order created. Pay it in Paused orders.",
+      title: t("basket.created"),
       showConfirmButton: false,
       timer: 2200,
     });
@@ -88,12 +90,12 @@ export default function Basket({ onLogin }: BasketProps) {
         <Stack className="basket-frame">
           <Box className="all-check-box">
             {items.length === 0 ? (
-              <div>Your basket is empty</div>
+              <div>{t("basket.empty")}</div>
             ) : (
               <Stack direction="row" justifyContent="space-between" alignItems="center">
-                <div>Basket · {count}</div>
+                <div>{t("basket.count", { n: count })}</div>
                 <button className="clear-all" onClick={() => dispatch(clearBasket())}>
-                  Clear all
+                  {t("basket.clear")}
                 </button>
               </Stack>
             )}
@@ -109,7 +111,7 @@ export default function Basket({ onLogin }: BasketProps) {
                   <Box className="basket-info-box" key={`${item.productId}-${item.size}`}>
                     <button
                       className="cancel-btn"
-                      aria-label="Remove"
+                      aria-label={t("user.remove")}
                       onClick={() => dispatch(removeItem(key))}
                     >
                       <CloseIcon fontSize="small" />
@@ -141,9 +143,9 @@ export default function Basket({ onLogin }: BasketProps) {
           {items.length !== 0 ? (
             <Box className="basket-order">
               <span className="price">
-                Total: {money(total)}{" "}
+                {t("basket.total")} {money(total)}{" "}
                 <small>
-                  ({money(productsTotal)} + {delivery === 0 ? "free delivery" : money(delivery)})
+                  ({money(productsTotal)} + {delivery === 0 ? t("basket.free") : money(delivery)})
                 </small>
               </span>
               <Button
@@ -152,7 +154,7 @@ export default function Basket({ onLogin }: BasketProps) {
                 color="primary"
                 onClick={handleOrder}
               >
-                Order
+                {t("basket.order")}
               </Button>
             </Box>
           ) : null}

@@ -1,4 +1,5 @@
 // Mahsulot turlari / Product types
+import { Loc } from "../i18n/loc";
 
 export type Category = "RUNNING" | "LIFESTYLE" | "COURT" | "TRAINING" | "FORMAL";
 
@@ -8,9 +9,9 @@ export interface Product {
   name: string;
   price: number; // USD
   images: number; // public/shoes/<id>/1.webp ... n.webp
-  color: string;
-  desc: string;
-  materials: string[];
+  color: Loc<string>; // 4 tilda / in 4 languages
+  desc: Loc<string>;
+  materials: Loc<string[]>;
   category: Category;
   views: number; // ko'rishlar soni (soxta) / view count (mock)
   addedAt: string; // qo'shilgan sana / date added, "New" tartibi uchun / for "New" sort

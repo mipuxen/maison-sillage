@@ -11,6 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Serif:opsz,wght@8..144,500;8..144,600&display=swap" rel="stylesheet" />
     <title>Maison Sillage</title>
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem("sillage-react-state") || "{}");
+        var dark = s.ui ? s.ui.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

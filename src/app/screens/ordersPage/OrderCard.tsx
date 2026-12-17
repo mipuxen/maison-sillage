@@ -6,6 +6,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { Order } from "../../../lib/types/order";
 import { fullName, imageUrl, productById } from "../../../lib/data/products";
 import { money } from "../../../lib/format";
+import { useI18n } from "../../../lib/i18n";
 
 interface OrderCardProps {
   order: Order;
@@ -14,7 +15,8 @@ interface OrderCardProps {
 
 // Paused, Process, Finished uchun umumiy karta / shared card for all three tabs
 export default function OrderCard({ order, actions }: OrderCardProps) {
-  const date = new Date(order.createdAt).toLocaleDateString("en-GB", {
+  const { t, lang } = useI18n();
+  const date = new Date(order.createdAt).toLocaleDateString(lang === "en" ? "en-GB" : lang, {
     day: "numeric",
     month: "short",
     hour: "2-digit",
@@ -55,13 +57,13 @@ export default function OrderCard({ order, actions }: OrderCardProps) {
 
       <Box className="total-price-box">
         <Box className="box-total">
-          <p>Products</p>
+          <p>{t("ord.products")}</p>
           <p>{money(order.productsTotal)}</p>
           <AddIcon sx={{ fontSize: 16, mx: "8px" }} />
-          <p>Delivery</p>
-          <p>{order.delivery === 0 ? "Free" : money(order.delivery)}</p>
+          <p>{t("ord.delivery")}</p>
+          <p>{order.delivery === 0 ? t("ord.free") : money(order.delivery)}</p>
           <DragHandleIcon sx={{ fontSize: 16, mx: "8px" }} />
-          <p>Total</p>
+          <p>{t("ord.total")}</p>
           <p className="grand">{money(order.productsTotal + order.delivery)}</p>
         </Box>
         <Stack direction="row" gap="10px">

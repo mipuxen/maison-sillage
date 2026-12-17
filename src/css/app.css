@@ -9,7 +9,7 @@
   width: min(760px, calc(100vw - 32px));
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #fff;
+  background: var(--paper);
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.45);
@@ -96,7 +96,7 @@
   height: 34px;
   border-radius: 50%;
   border: none;
-  background: #fff;
+  background: var(--paper);
   cursor: pointer;
   display: grid;
   place-items: center;

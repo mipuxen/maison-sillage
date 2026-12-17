@@ -6,8 +6,10 @@ import OrderCard from "./OrderCard";
 import EmptyOrders from "./EmptyOrders";
 import { useAppDispatch, useAppSelector } from "../../hooks";
 import { finishOrder } from "../../slices/orderSlice";
+import { useI18n } from "../../../lib/i18n";
 
 export default function ProcessOrders() {
+  const { t } = useI18n();
   const orders = useAppSelector((s) => s.order.orders.filter((o) => o.status === "PROCESS"));
   const dispatch = useAppDispatch();
 
@@ -21,7 +23,7 @@ export default function ProcessOrders() {
             actions={
               <>
                 <span className="on-the-way">
-                  <LocalShippingOutlinedIcon sx={{ fontSize: 18 }} /> On the way
+                  <LocalShippingOutlinedIcon sx={{ fontSize: 18 }} /> {t("ord.onWay")}
                 </span>
                 <Button
                   variant="contained"
@@ -29,13 +31,13 @@ export default function ProcessOrders() {
                   className="pay-button"
                   onClick={() => dispatch(finishOrder(order.id))}
                 >
-                  Verify to fulfil
+                  {t("ord.verify")}
                 </Button>
               </>
             }
           />
         ))}
-        {orders.length === 0 && <EmptyOrders text="Nothing on the way right now." />}
+        {orders.length === 0 && <EmptyOrders text={t("ord.emptyProcess")} />}
       </Stack>
     </TabPanel>
   );

@@ -1,12 +1,14 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { useHistory } from "react-router-dom";
 import { imageUrl, products } from "../../../lib/data/products";
+import { useI18n } from "../../../lib/i18n";
 
 // Burak bu yerda video qo'ygan. Bizda video yo'q, shuning uchun aylanib turuvchi rasm lentasi.
 // Burak shows a video here. We have none, so a looping photo strip instead.
 const strip = products.filter((p) => p.category !== "FORMAL").slice(0, 8);
 
 export default function Advertisement() {
+  const { t, rich } = useI18n();
   const history = useHistory();
 
   return (
@@ -14,18 +16,18 @@ export default function Advertisement() {
       <Container>
         <Stack className="ads-inner">
           <Stack className="ads-text reveal">
-            <span className="ads-kicker">Winter offer</span>
+            <span className="ads-kicker">{t("ads.kicker")}</span>
             <Box className="ads-title">
-              Free delivery
+              {t("ads.line1")}
               <br />
-              over <em>$150</em>
+              {rich("ads.line2", "price", <em>$150</em>)}
             </Box>
             <Button
               variant="contained"
               color="secondary"
               onClick={() => history.push("/products")}
             >
-              Fill your basket
+              {t("ads.cta")}
             </Button>
           </Stack>
         </Stack>

@@ -7,10 +7,51 @@
   --gold-deep: #a8834e;
   --cream: #f1e3c8;
   --paper: #ffffff;
+  --paper-alt: #faf9f6; /* ikkinchi darajali fon / secondary background */
   --soft: #f6f4f0; /* rasm ostidagi fon / photo backdrop */
+  --photo: #ffffff;
+  --photo-tile: #f4f1eb;
   --line: #ebe6de;
+  --line-soft: #f1ece4;
+  --fill: #232323; /* to'q tugma foni / dark filled element */
+  --on-fill: #f1e3c8; /* uning ustidagi matn / text on it */
+  --band: #232323; /* statistika va reklama tasmasi / stats and ads band */
+  --gold-wash: #fbf6ee;
+  --hero-a: #fbfaf7;
+  --hero-b: #f4f1eb;
+  --disc-1: #fffdf9;
+  --disc-2: #efe4d2;
+  --disc-3: #e3d2b6;
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+/* TUNGI REJIM / DARK MODE
+   Rasmlar fonini och qoldiramiz: oq fonli krossovka suratlari tiniq ko'rinadi.
+   Photo backdrops stay light so the white-background shoe shots stay crisp. */
+[data-theme="dark"] {
+  --ink: #eeeae3;
+  --ink-soft: #a9a39a;
+  --gold: #d4b07a;
+  --gold-deep: #d9b47d;
+  --paper: #121212;
+  --paper-alt: #171614;
+  --soft: #ece8e1;
+  --photo: #ece8e1;
+  --photo-tile: #ece8e1;
+  --line: #2e2c28;
+  --line-soft: #252320;
+  --fill: #eeeae3;
+  --on-fill: #1a1917;
+  --band: #1b1a18;
+  --gold-wash: #221d16;
+  --hero-a: #161513;
+  --hero-b: #1d1b18;
+  --disc-1: #4a3e31;
+  --disc-2: #322a21;
+  --disc-3: #251f19;
+  color-scheme: dark;
 }
 
 * {
@@ -23,6 +64,7 @@ html {
 
 body {
   margin: 0;
+  transition: background-color 0.35s ease, color 0.35s ease;
   font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -124,4 +166,20 @@ img {
 
 @media (max-width: 700px) {
   .category-title { font-size: 28px; }
+}
+
+/* Sweetalert tungi rejimda / sweetalert in dark mode */
+[data-theme="dark"] .swal2-popup {
+  background: #1c1b19 !important;
+  color: var(--ink) !important;
+}
+
+[data-theme="dark"] .swal2-title,
+[data-theme="dark"] .swal2-html-container {
+  color: var(--ink) !important;
+}
+
+/* Tungi rejimda xarita biroz qorong'iroq / slightly dimmed map at night */
+[data-theme="dark"] .map-frame {
+  filter: grayscale(0.4) brightness(0.8) !important;
 }

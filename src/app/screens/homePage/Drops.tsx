@@ -8,16 +8,18 @@ import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { plans } from "../../../lib/data/plans";
 import "swiper/css";
+import { useI18n } from "../../../lib/i18n";
 
 SwiperCore.use([Autoplay, Navigation, Pagination]);
 
 // Burak'dagi "Events" / Burak's "Events"
 export default function Drops() {
+  const { t, loc } = useI18n();
   return (
     <div className="events-frame">
       <Stack className="events-main">
         <Box className="events-text">
-          <span className="category-title reveal">Drops & Events</span>
+          <span className="category-title reveal">{t("drops.title")}</span>
         </Box>
 
         <Swiper
@@ -39,21 +41,21 @@ export default function Drops() {
               </div>
               <Box className="events-desc">
                 <div className="event-title-speaker">
-                  <strong>{value.title}</strong>
+                  <strong>{loc(value.title)}</strong>
                   <div className="event-organizator">
                     <CampaignOutlinedIcon sx={{ fontSize: 18 }} />
                     <p className="spec-text-author">{value.author}</p>
                   </div>
                 </div>
-                <p className="text-desc">{value.desc}</p>
+                <p className="text-desc">{loc(value.desc)}</p>
                 <div className="bott-info">
                   <div className="bott-info-main">
                     <CalendarTodayOutlinedIcon sx={{ fontSize: 16 }} />
-                    {value.date}
+                    {loc(value.date)}
                   </div>
                   <div className="bott-info-main">
                     <PlaceOutlinedIcon sx={{ fontSize: 16 }} />
-                    {value.location}
+                    {loc(value.location)}
                   </div>
                 </div>
               </Box>
