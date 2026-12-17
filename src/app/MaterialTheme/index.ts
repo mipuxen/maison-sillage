@@ -8,13 +8,12 @@ import typography from "./typography";
  * Burak ranglari asosida: to'q kulrang + iliq oltin, fon oq.
  * Based on Burak's colours: dark grey + warm gold, white background.
  */
-const INK = "#232323";
-const GOLD = "#c9a26b";
+const INK = "#1a1a1a";
 
 // Tungi rejim ranglari / dark mode colours
-const NIGHT = "#121212";
-const NIGHT_PAPER = "#1c1b19";
-const MOON = "#eeeae3";
+const NIGHT = "#111111";
+const NIGHT_PAPER = "#1c1c1f";
+const MOON = "#f5f5f5";
 
 const makeOptions = (mode: "light" | "dark") => ({
   palette: {
@@ -25,18 +24,19 @@ const makeOptions = (mode: "light" | "dark") => ({
     },
     // Asosiy tugma: kunduzi to'q, tunda och / main button: dark by day, light at night
     primary: {
-      contrastText: mode === "dark" ? "#1a1917" : "#f1e3c8",
+      contrastText: mode === "dark" ? "#111111" : "#ffffff",
       main: mode === "dark" ? MOON : INK,
     },
+    // Ikkinchi darajali: och kulrang tugma / secondary: light grey button
     secondary: {
-      contrastText: INK,
-      main: GOLD,
+      contrastText: mode === "dark" ? MOON : INK,
+      main: mode === "dark" ? "#2a2a2e" : "#ececef",
     },
     text: {
       primary: mode === "dark" ? MOON : INK,
-      secondary: mode === "dark" ? "#c9b48f" : "#8a7350",
+      secondary: mode === "dark" ? "#a1a1aa" : "#52525b",
     },
-    divider: mode === "dark" ? "#2e2c28" : "#ebe6de",
+    divider: mode === "dark" ? "#2a2a2e" : "#e4e4e7",
   },
   shape: { borderRadius: 10 },
   components: {

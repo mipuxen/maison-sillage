@@ -1,26 +1,32 @@
 /* Umumiy uslublar / Global styles */
 
 :root {
-  --ink: #232323;
-  --ink-soft: #5b5752;
-  --gold: #c9a26b;
-  --gold-deep: #a8834e;
-  --cream: #f1e3c8;
+  /* PURE MONO: oq fon, och kulrang bo'limlar, qora aksent
+     white base, light grey sections, black accent */
+  --ink: #1a1a1a;
+  --ink-soft: #52525b;
+  --gold: #1a1a1a; /* aksent (nomi eski) / accent (old name kept) */
+  --gold-deep: #1a1a1a;
+  --on-gold: #ffffff; /* aksent ustidagi matn / text on the accent */
+  --cream: #ffffff;
   --paper: #ffffff;
-  --paper-alt: #edf5fd; /* ikkinchi darajali fon, Burak ko'ki / secondary background, Burak blue */
-  --soft: #edf5fd; /* rasm ostidagi fon / photo backdrop */
+  --paper-alt: #f2f2f4; /* bo'lim foni / section background */
+  --soft: #f2f2f4; /* rasm ostidagi fon / photo backdrop */
   --photo: #ffffff;
-  --photo-tile: #edf5fd;
-  --line: #dce8f5;
-  --line-soft: #e3effb;
-  --fill: #232323; /* to'q tugma foni / dark filled element */
-  --on-fill: #f1e3c8; /* uning ustidagi matn / text on it */
-  --band: #232323; /* statistika va reklama tasmasi / stats and ads band */
-  --gold-wash: #edf5fd;
+  --photo-tile: #f2f2f4;
+  --line: #e4e4e7;
+  --line-soft: #ececef;
+  --fill: #1a1a1a;
+  --on-fill: #ffffff;
+  --band: #1a1a1a; /* statistika va reklama tasmasi / stats and ads band */
+  --band-accent: #ffffff;
+  --band-muted: #a1a1aa;
+  --focus-ring: rgba(26, 26, 26, 0.12);
+  --gold-wash: #f2f2f4;
   --hero-a: #ffffff;
-  --hero-b: #f1f1f3;
+  --hero-b: #f2f2f4;
   --disc-1: #ffffff;
-  --disc-2: #ececef;
+  --disc-2: #f2f2f4;
   --disc-3: #dcdce1;
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -31,26 +37,28 @@
    Rasmlar fonini och qoldiramiz: oq fonli krossovka suratlari tiniq ko'rinadi.
    Photo backdrops stay light so the white-background shoe shots stay crisp. */
 [data-theme="dark"] {
-  --ink: #eeeae3;
-  --ink-soft: #a9a39a;
-  --gold: #d4b07a;
-  --gold-deep: #d9b47d;
-  --paper: #121212;
-  --paper-alt: #171614;
-  --soft: #ece8e1;
-  --photo: #ece8e1;
-  --photo-tile: #ece8e1;
-  --line: #2e2c28;
-  --line-soft: #252320;
-  --fill: #eeeae3;
-  --on-fill: #1a1917;
-  --band: #1b1a18;
-  --gold-wash: #221d16;
-  --hero-a: #161513;
-  --hero-b: #1d1b18;
-  --disc-1: #4a3e31;
-  --disc-2: #322a21;
-  --disc-3: #251f19;
+  --ink: #f5f5f5;
+  --ink-soft: #a1a1aa;
+  --gold: #f5f5f5;
+  --gold-deep: #f5f5f5;
+  --on-gold: #111111;
+  --paper: #111111;
+  --paper-alt: #18181b;
+  --soft: #ececef;
+  --photo: #ececef;
+  --photo-tile: #ececef;
+  --line: #2a2a2e;
+  --line-soft: #1f1f23;
+  --fill: #f5f5f5;
+  --on-fill: #111111;
+  --band: #0b0b0c;
+  --focus-ring: rgba(255, 255, 255, 0.14);
+  --gold-wash: #18181b;
+  --hero-a: #111111;
+  --hero-b: #18181b;
+  --disc-1: #2e2e33;
+  --disc-2: #222226;
+  --disc-3: #1a1a1d;
   color-scheme: dark;
 }
 

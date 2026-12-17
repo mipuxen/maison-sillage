@@ -42,7 +42,7 @@ export const collectors: Collector[] = [
       "Поддерживает магазин с первого дня и не пропускает ни одного релиза.",
     ),
     image: asset("/img/collectors/martin.webp"),
-    tone: "#c9a26b",
+    tone: "#52525b",
   },
   {
     nick: "Bruce",

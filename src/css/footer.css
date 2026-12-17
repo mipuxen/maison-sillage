@@ -19,7 +19,7 @@
   font-family: "Roboto Serif", Georgia, serif;
   font-style: italic;
   font-size: 13px;
-  color: var(--gold);
+  color: #a1a1aa;
 }
 
 .foot-brand strong {
@@ -32,7 +32,7 @@
   margin-top: 22px;
   font-size: 14px;
   line-height: 1.8;
-  color: #b9b2a7;
+  color: #a1a1aa;
 }
 
 .sns-context {
@@ -45,16 +45,16 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid #4a4540;
+  border: 1px solid #3f3f46;
   display: grid;
   place-items: center;
-  color: #e9e4dc;
+  color: #e4e4e7;
   transition: background 0.25s, color 0.25s, transform 0.25s var(--ease);
 }
 
 .sns-context a:hover {
-  background: var(--gold);
-  color: var(--ink);
+  background: #ffffff;
+  color: #111111;
   transform: translateY(-3px);
 }
 
@@ -67,7 +67,7 @@
   font-size: 13px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #a1a1aa;
 }
 
 .foot-category-link {
@@ -79,36 +79,36 @@
 }
 
 .foot-category-link a {
-  color: #e9e4dc;
+  color: #e4e4e7;
   transition: color 0.2s, padding-left 0.25s var(--ease);
 }
 
 .foot-category-link a:hover {
-  color: var(--gold);
+  color: #ffffff;
   padding-left: 4px;
 }
 
 .find-us {
   display: flex;
   gap: 12px;
-  color: #b9b2a7;
+  color: #a1a1aa;
 }
 
 .find-us span {
-  color: #e9e4dc;
+  color: #e4e4e7;
   font-weight: 600;
   width: 14px;
 }
 
 .footer-line {
   height: 1px;
-  background: #3a3632;
+  background: #2e2e33;
 }
 
 .copyright-txt {
   padding: 26px 0 34px;
   font-size: 13px;
-  color: #8f877c;
+  color: #71717a;
   text-align: center;
 }
 

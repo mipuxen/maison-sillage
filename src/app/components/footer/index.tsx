@@ -8,7 +8,7 @@ import { useI18n } from "../../../lib/i18n";
 const Footers = styled.div`
   width: 100%;
   display: flex;
-  background: #232323;
+  background: #111111;
   color: #e9e4dc;
 `;
 

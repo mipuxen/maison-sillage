@@ -111,7 +111,7 @@ export default function NavMenu({ onLogin }: NavMenuProps) {
         </IconButton>
         <Basket onLogin={onLogin} />
         {!member ? (
-          <Button variant="contained" color="secondary" className="login-button" onClick={onLogin}>
+          <Button variant="contained" color="primary" className="login-button" onClick={onLogin}>
             {t("nav.login")}
           </Button>
         ) : (
@@ -174,7 +174,7 @@ export default function NavMenu({ onLogin }: NavMenuProps) {
           {!member ? (
             <Button
               variant="contained"
-              color="secondary"
+              color="primary"
               onClick={() => {
                 setDrawer(false);
                 onLogin();

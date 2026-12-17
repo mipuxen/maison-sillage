@@ -114,7 +114,7 @@
 .spec-textarea:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(201, 162, 107, 0.16);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .save-box {
