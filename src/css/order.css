@@ -1,0 +1,295 @@
+.order-page {
+  padding: 40px 0 90px;
+}
+
+.order-container {
+  display: flex !important;
+  flex-direction: row;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.order-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-left .MuiTabPanel-root {
+  padding: 24px 0 0;
+}
+
+.table_list .MuiTab-root {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.table_list .MuiTabs-indicator {
+  background: var(--gold);
+  height: 3px;
+  border-radius: 3px;
+}
+
+.table_list .Mui-selected {
+  color: var(--ink) !important;
+}
+
+.order-main-box {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  animation: heroIn 0.45s var(--ease) both;
+}
+
+.order-head {
+  flex-direction: row !important;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #faf9f6;
+  font-size: 13px;
+}
+
+.order-id {
+  font-weight: 600;
+}
+
+.order-date {
+  color: var(--ink-soft);
+}
+
+.order-box-scroll {
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.orders-name-price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f3efe8;
+}
+
+.order-dish-img {
+  width: 76px;
+  height: 60px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.title-dish {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-dish small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+
+.price-box p {
+  margin: 0;
+}
+
+.price-box .line-total {
+  min-width: 60px;
+  text-align: right;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.total-price-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.box-total {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.box-total p {
+  margin: 0 4px;
+}
+
+.box-total .grand {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cancel-button {
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+.on-the-way,
+.delivered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.on-the-way {
+  color: var(--gold-deep);
+}
+
+.delivered {
+  color: #4f7a5a;
+}
+
+.empty-orders {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.empty-orders svg {
+  font-size: 44px;
+  color: #d5cab8;
+}
+
+/** RIGHT SIDE (order va my page uchun umumiy / shared by orders and my page) **/
+
+.order-right {
+  width: 340px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+
+.order-info-box {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.member-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-user-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cream);
+}
+
+.order-user-avatar.initials {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.order-user-name {
+  margin-top: 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.order-user-prof {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.liner {
+  height: 1px;
+  margin: 20px 0;
+  background: var(--line);
+}
+
+.order-user-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.card-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-demo-note {
+  font-size: 12px;
+  color: var(--gold-deep);
+}
+
+.card-input,
+.card-half-input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 14px "Poppins", sans-serif;
+  width: 100%;
+}
+
+.card-half-row {
+  display: flex;
+  gap: 10px;
+}
+
+.card-input:focus,
+.card-half-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.cards-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cards-box span {
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .order-container { flex-direction: column-reverse; }
+  .order-right { width: 100%; position: static; }
+  .orders-name-price { flex-wrap: wrap; }
+  .price-box { width: 100%; justify-content: flex-end; }
+}
