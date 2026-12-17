@@ -1,0 +1,456 @@
+/** NAVBAR (Home va boshqa sahifalar / Home and other pages) **/
+
+.home-navbar {
+  width: 100%;
+  min-height: 720px;
+  display: flex;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f4f1eb 100%);
+  overflow: hidden;
+}
+
+.other-navbar {
+  width: 100%;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f4f1eb 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-container {
+  padding-top: 28px;
+}
+
+.menu {
+  height: 56px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-top {
+  font-family: "Roboto Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--gold-deep);
+  margin-left: 2px;
+}
+
+.brand-main {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.28em;
+}
+
+.menu .links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu .links-desktop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  margin-right: 22px;
+}
+
+/* Havola ostidagi chiziq: hoverda chapdan o'sadi
+   Underline that grows from the left on hover */
+.hover-line a {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 0;
+  color: var(--ink);
+}
+
+.hover-line a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
+.hover-line a:hover::after,
+.hover-line a.underline::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.basket-trigger .basket-icon {
+  color: var(--ink);
+}
+
+.login-button {
+  margin-left: 8px !important;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  margin-left: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 14px "Poppins", sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.user-avatar:hover {
+  transform: scale(1.06);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-menu .MuiMenuItem-root {
+  gap: 10px;
+  font-size: 14px;
+}
+
+.burger {
+  display: none !important;
+}
+
+.drawer-links {
+  width: 240px;
+  padding: 40px 28px;
+  gap: 22px;
+}
+
+/** HERO **/
+
+.header-frame {
+  margin-top: 40px;
+  min-height: 560px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-frame .detail {
+  max-width: 520px;
+  animation: heroIn 0.9s var(--ease) both;
+}
+
+.head-kicker {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.head-main-txt {
+  margin-top: 22px;
+  font-family: "Roboto Serif", Georgia, serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.head-main-txt em {
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.wel-txt {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.service-txt {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.signup {
+  margin-top: 34px;
+  flex-direction: row !important;
+  gap: 12px;
+}
+
+.signup-button {
+  padding: 14px 30px !important;
+}
+
+.ghost-button {
+  padding: 13px 28px !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.logo-frame {
+  position: relative;
+  width: 560px;
+  height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-disc {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #efe6d7 60%, #e6d8c1 100%);
+  animation: discIn 1s var(--ease) both;
+}
+
+.hero-shoe {
+  position: relative;
+  width: 560px;
+  mix-blend-mode: multiply;
+  transform: rotate(-12deg);
+  animation: shoeIn 1.1s var(--ease) 0.15s both, float 6s ease-in-out 1.3s infinite;
+}
+
+.hero-tag {
+  position: absolute;
+  right: 20px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  color: var(--ink-soft);
+  animation: heroIn 0.8s var(--ease) 0.7s both;
+}
+
+.hero-tag strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes discIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shoeIn {
+  from { opacity: 0; transform: translateX(60px) rotate(-4deg); }
+  to { opacity: 1; transform: rotate(-12deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-14px); }
+}
+
+/** OTHER NAVBAR **/
+
+.other-header {
+  padding: 46px 0 40px;
+  animation: heroIn 0.6s var(--ease) both;
+}
+
+.other-title {
+  font-family: "Roboto Serif", Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.other-sub {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+/** BASKET **/
+
+.basket-paper {
+  margin-top: 10px;
+  border-radius: 16px !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.4) !important;
+}
+
+.basket-frame {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+}
+
+.all-check-box {
+  padding: 16px 20px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+.clear-all {
+  border: none;
+  background: none;
+  font: 500 12px "Poppins", sans-serif;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.orders-main-wrapper {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.basket-info-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f3efe8;
+  animation: heroIn 0.35s var(--ease) both;
+}
+
+.basket-info-box .product-img {
+  width: 64px;
+  height: 52px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.basket-info-box .product-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.basket-info-box .product-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basket-info-box .product-size {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.basket-info-box .product-price {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.basket-info-box .col-2 {
+  display: flex;
+  gap: 6px;
+}
+
+.basket-info-box .col-2 button,
+.basket-info-box .cancel-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.basket-info-box .col-2 button:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.basket-info-box .cancel-btn {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.basket-info-box:hover .cancel-btn,
+.basket-info-box .cancel-btn:focus-visible {
+  opacity: 1;
+}
+
+.basket-order {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.basket-order .price {
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+
+.basket-order .price small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/** RESPONSIVE **/
+
+@media (max-width: 1100px) {
+  .head-main-txt { font-size: 52px; }
+  .logo-frame { width: 440px; }
+  .hero-shoe { width: 440px; }
+  .hero-disc { width: 340px; height: 340px; }
+}
+
+@media (max-width: 900px) {
+  .menu .links-desktop { display: none; }
+  .burger { display: inline-flex !important; }
+  .login-button { display: none !important; }
+  .header-frame {
+    flex-direction: column-reverse !important;
+    margin-top: 10px;
+    padding-bottom: 50px;
+  }
+  .logo-frame { width: 100%; height: 300px; }
+  .hero-shoe { width: min(420px, 90vw); }
+  .hero-disc { width: 260px; height: 260px; }
+  .head-main-txt { font-size: 42px; }
+}
