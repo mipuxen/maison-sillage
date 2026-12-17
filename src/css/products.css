@@ -34,7 +34,7 @@
   padding: 5px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--paper);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -136,7 +136,7 @@
   left: 12px;
   padding: 3px 12px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--paper);
   font-size: 11px;
   font-weight: 600;
   text-transform: capitalize;
@@ -150,7 +150,7 @@
   height: 40px;
   padding: 0 !important;
   border-radius: 50% !important;
-  background: #fff !important;
+  background: var(--paper) !important;
   color: var(--ink) !important;
 }
 
@@ -169,8 +169,8 @@
 }
 
 .products .shop-btn:hover {
-  background: var(--ink) !important;
-  color: #fff !important;
+  background: var(--fill) !important;
+  color: var(--on-fill) !important;
 }
 
 .products .view-btn {
@@ -229,7 +229,7 @@
   height: 42px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--paper);
   font: 500 14px "Poppins", sans-serif;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s var(--ease);
@@ -241,9 +241,9 @@
 }
 
 .size-btn.active {
-  background: var(--ink);
+  background: var(--fill);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-fill);
 }
 
 /** BRANDS **/
@@ -251,7 +251,7 @@
 .products .brands-logo {
   width: 100%;
   padding: 80px 0;
-  background: #faf9f6;
+  background: var(--paper-alt);
 }
 
 .products .brand-list {
@@ -265,7 +265,7 @@
 .products .review-box {
   padding: 22px 30px;
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   font-size: 18px;
   font-weight: 600;
@@ -354,7 +354,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
 }

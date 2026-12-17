@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import styled from "styled-components";
 import { useAppSelector } from "../../hooks";
+import { useI18n } from "../../../lib/i18n";
 
 const Footers = styled.div`
   width: 100%;
@@ -12,6 +13,7 @@ const Footers = styled.div`
 `;
 
 export default function Footer() {
+  const { t } = useI18n();
   const member = useAppSelector((s) => s.member.member);
 
   return (
@@ -24,8 +26,7 @@ export default function Footer() {
               <strong>SILLAGE</strong>
             </Box>
             <Box className="foot-desc-txt">
-              A concept sneaker store. Sillage is the trace a step leaves behind: we pick pairs
-              that are worth leaving one with. Built as a study project with React, Redux and MUI.
+              {t("foot.desc")}
             </Box>
             <Box className="sns-context">
               <a href="https://github.com/mipuxen" target="_blank" rel="noreferrer" aria-label="GitHub">
@@ -35,28 +36,28 @@ export default function Footer() {
           </Stack>
           <Stack className="footer-cols">
             <Box>
-              <Box className="foot-category-title">Sections</Box>
+              <Box className="foot-category-title">{t("foot.sections")}</Box>
               <Box className="foot-category-link">
-                <Link to="/">Home</Link>
-                <Link to="/products">Products</Link>
-                {member && <Link to="/orders">Orders</Link>}
-                <Link to="/help">Help</Link>
+                <Link to="/">{t("nav.home")}</Link>
+                <Link to="/products">{t("nav.products")}</Link>
+                {member && <Link to="/orders">{t("nav.orders")}</Link>}
+                <Link to="/help">{t("nav.help")}</Link>
               </Box>
             </Box>
             <Box>
-              <Box className="foot-category-title">Find us</Box>
+              <Box className="foot-category-title">{t("foot.find")}</Box>
               <Box className="foot-category-link">
                 <Box className="find-us">
                   <span>L.</span>
-                  <div>Seongsu-dong, Seoul</div>
+                  <div>{t("foot.location")}</div>
                 </Box>
                 <Box className="find-us">
                   <span>H.</span>
-                  <div>11:00 – 21:00, every day</div>
+                  <div>{t("foot.hours")}</div>
                 </Box>
                 <Box className="find-us">
                   <span>D.</span>
-                  <div>Free delivery over $150</div>
+                  <div>{t("foot.delivery")}</div>
                 </Box>
               </Box>
             </Box>
@@ -64,7 +65,7 @@ export default function Footer() {
         </Stack>
         <Box className="footer-line" />
         <Stack className="copyright-txt">
-          © 2026 Maison Sillage · Khoshimov Shukhratbek · Study project, nothing is sold.
+          © 2026 Maison Sillage · Khoshimov Shukhratbek · {t("foot.copy")}
         </Stack>
       </Container>
     </Footers>

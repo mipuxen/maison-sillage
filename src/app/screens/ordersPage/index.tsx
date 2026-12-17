@@ -11,12 +11,14 @@ import LoginRequired from "../../components/guard/LoginRequired";
 import { useAppSelector } from "../../hooks";
 import { initials } from "../../../lib/format";
 import "../../../css/order.css";
+import { useI18n } from "../../../lib/i18n";
 
 interface OrdersPageProps {
   onLogin: () => void;
 }
 
 export default function OrdersPage({ onLogin }: OrdersPageProps) {
+  const { t } = useI18n();
   const [value, setValue] = useState("1");
   const member = useAppSelector((s) => s.member.member);
   const orders = useAppSelector((s) => s.order.orders);
@@ -26,7 +28,7 @@ export default function OrdersPage({ onLogin }: OrdersPageProps) {
   };
 
   if (!member) {
-    return <LoginRequired onLogin={onLogin} text="Log in to see your orders." />;
+    return <LoginRequired onLogin={onLogin} text={t("auth.needOrders")} />;
   }
 
   // Har holatdagi soni / count per status
@@ -47,9 +49,9 @@ export default function OrdersPage({ onLogin }: OrdersPageProps) {
                   variant="scrollable"
                   scrollButtons="auto"
                 >
-                  <Tab label={`Paused (${count("PAUSE")})`} value={"1"} />
-                  <Tab label={`Process (${count("PROCESS")})`} value={"2"} />
-                  <Tab label={`Finished (${count("FINISH")})`} value={"3"} />
+                  <Tab label={t("ord.paused", { n: count("PAUSE") })} value={"1"} />
+                  <Tab label={t("ord.process", { n: count("PROCESS") })} value={"2"} />
+                  <Tab label={t("ord.finished", { n: count("FINISH") })} value={"3"} />
                 </Tabs>
               </Box>
             </Box>
@@ -72,17 +74,17 @@ export default function OrdersPage({ onLogin }: OrdersPageProps) {
                 )}
               </div>
               <span className="order-user-name">{member.nick}</span>
-              <span className="order-user-prof">Member</span>
+              <span className="order-user-prof">{t("ord.member")}</span>
             </Box>
             <Box className="liner"></Box>
             <Box className="order-user-address">
               <LocationOnOutlinedIcon />
-              <div className="spec-address-txt">{member.address || "No address yet"}</div>
+              <div className="spec-address-txt">{member.address || t("ord.noAddress")}</div>
             </Box>
           </Box>
           {/* Faqat ko'rinish uchun, hech narsa yuborilmaydi / layout only, nothing is sent */}
           <Box className="order-info-box card-box" sx={{ mt: "15px" }}>
-            <div className="card-demo-note">Demo card · do not type real numbers</div>
+            <div className="card-demo-note">{t("ord.cardNote")}</div>
             <input type="text" name="cardNumber" placeholder="Card number : **** 4090 2002 7495" className="card-input" autoComplete="off" />
             <div className="card-half-row">
               <input type="text" name="cardPeriod" placeholder="07 / 29" className="card-half-input" autoComplete="off" />

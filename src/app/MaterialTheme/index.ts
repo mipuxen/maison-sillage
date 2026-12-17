@@ -11,26 +11,32 @@ import typography from "./typography";
 const INK = "#232323";
 const GOLD = "#c9a26b";
 
-const light = {
+// Tungi rejim ranglari / dark mode colours
+const NIGHT = "#121212";
+const NIGHT_PAPER = "#1c1b19";
+const MOON = "#eeeae3";
+
+const makeOptions = (mode: "light" | "dark") => ({
   palette: {
-    type: "light",
+    mode,
     background: {
-      default: common.white,
-      paper: common.white,
+      default: mode === "dark" ? NIGHT : common.white,
+      paper: mode === "dark" ? NIGHT_PAPER : common.white,
     },
+    // Asosiy tugma: kunduzi to'q, tunda och / main button: dark by day, light at night
     primary: {
-      contrastText: "#f1e3c8",
-      main: INK,
+      contrastText: mode === "dark" ? "#1a1917" : "#f1e3c8",
+      main: mode === "dark" ? MOON : INK,
     },
     secondary: {
       contrastText: INK,
       main: GOLD,
     },
     text: {
-      primary: INK,
-      secondary: "#8a7350",
-      dark: common.black,
+      primary: mode === "dark" ? MOON : INK,
+      secondary: mode === "dark" ? "#c9b48f" : "#8a7350",
     },
+    divider: mode === "dark" ? "#2e2c28" : "#ebe6de",
   },
   shape: { borderRadius: 10 },
   components: {
@@ -44,7 +50,7 @@ const light = {
     MuiCssBaseline: {
       styleOverrides: {
         html: { height: "100%" },
-        body: { background: common.white, height: "100%", minHeight: "100%" },
+        body: { height: "100%", minHeight: "100%" },
       },
     },
     // Tugmalar: yumshoq ko'tarilish / buttons: soft lift on hover
@@ -61,7 +67,10 @@ const light = {
             "transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, background-color .25s ease",
           "&:hover": {
             transform: "translateY(-2px)",
-            boxShadow: "0 10px 22px -12px rgba(35,35,35,.55)",
+            boxShadow:
+              mode === "dark"
+                ? "0 10px 22px -12px rgba(0,0,0,.9)"
+                : "0 10px 22px -12px rgba(35,35,35,.55)",
           },
           "&:active": { transform: "translateY(0)" },
         },
@@ -70,11 +79,13 @@ const light = {
   },
   shadow,
   typography: { ...typography, fontFamily: "Poppins, sans-serif" },
-};
+});
 
-// A custom theme for this app
-let theme = createTheme(light);
-theme = createTheme(theme, {
+// Rejimga qarab mavzu yaratish / build the theme for a mode
+export function makeTheme(mode: "light" | "dark") {
+  // @ts-ignore (shadow maydoni MUI turida yo'q / "shadow" is not in MUI types)
+  let theme = createTheme(makeOptions(mode));
+  theme = createTheme(theme, {
   components: {
     MuiContainer: {
       styleOverrides: {
@@ -86,6 +97,8 @@ theme = createTheme(theme, {
       },
     },
   },
-});
+  });
+  return theme;
+}
 
-export default theme;
+export default makeTheme("light");

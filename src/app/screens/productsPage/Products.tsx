@@ -22,12 +22,14 @@ import { Category, SortKey } from "../../../lib/types/product";
 import { money } from "../../../lib/format";
 import { useAppDispatch } from "../../hooks";
 import { addItem } from "../../slices/basketSlice";
+import { useI18n } from "../../../lib/i18n";
 
 const PER_PAGE = 8; // har sahifada / per page
 
 const BRANDS = ["Nike", "New Balance", "ASICS", "Lacoste", "Descente", "Everlast", "Slazenger"];
 
 export default function Products() {
+  const { t } = useI18n();
   const history = useHistory();
   const dispatch = useAppDispatch();
 
@@ -88,7 +90,7 @@ export default function Products() {
       toast: true,
       position: "top-end",
       icon: "success",
-      title: `Added · EU ${size}`,
+      title: t("prod.added", { size }),
       showConfirmButton: false,
       timer: 1400,
     });
@@ -113,7 +115,7 @@ export default function Products() {
                   type="search"
                   className="single-search-input"
                   name="singleResearch"
-                  placeholder="Search a model or brand"
+                  placeholder={t("prod.searchPh")}
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
@@ -130,7 +132,7 @@ export default function Products() {
                   color="primary"
                   endIcon={<SearchIcon />}
                 >
-                  Search
+                  {t("prod.search")}
                 </Button>
               </Stack>
             </Stack>
@@ -146,7 +148,7 @@ export default function Products() {
                   className="order"
                   onClick={() => sortHandler(key)}
                 >
-                  {key}
+                  {t(`prod.sort.${key}` as const)}
                 </Button>
               ))}
             </Stack>
@@ -162,7 +164,7 @@ export default function Products() {
                     color={category === c ? "primary" : "secondary"}
                     onClick={() => categoryHandler(c)}
                   >
-                    {c.toLowerCase()}
+                    {t(`prod.cat.${c}` as const)}
                   </Button>
                 ))}
               </div>
@@ -180,11 +182,11 @@ export default function Products() {
                     <Stack className="shoe-shot product-img">
                       <img src={imageUrl(product.id)} alt={fullName(product)} loading="lazy" />
                       <div className="product-sale">
-                        {isNew(product) ? "New" : product.category.toLowerCase()}
+                        {isNew(product) ? t("new.badge") : t(`prod.cat.${product.category}` as const)}
                       </div>
                       <Button
                         className="shop-btn"
-                        aria-label="Quick add"
+                        aria-label={t("prod.quickAdd")}
                         onClick={(e) => openQuick(e, product.id)}
                       >
                         <ShoppingBagOutlinedIcon />
@@ -204,7 +206,7 @@ export default function Products() {
                 ))
               ) : (
                 <Box className="no-data">
-                  Nothing matches “{query}”.
+                  {t("prod.noMatch", { q: query })}
                   <Button
                     variant="outlined"
                     onClick={() => {
@@ -213,7 +215,7 @@ export default function Products() {
                       setCategory("ALL");
                     }}
                   >
-                    Reset filters
+                    {t("prod.reset")}
                   </Button>
                 </Box>
               )}
@@ -243,7 +245,7 @@ export default function Products() {
         onClose={() => setQuickAnchor(null)}
         PaperProps={{ className: "quick-size" }}
       >
-        <div className="quick-size-title">Pick a size (EU)</div>
+        <div className="quick-size-title">{t("prod.pickSize")}</div>
         <div className="quick-size-grid">
           {SIZES.map((s) => (
             <button key={s} className="size-btn" onClick={() => quickAdd(s)}>
@@ -255,7 +257,7 @@ export default function Products() {
 
       <div className="brands-logo">
         <Container className="family-brands">
-          <Box className="category-title reveal">Brands on the Wall</Box>
+          <Box className="category-title reveal">{t("prod.brands")}</Box>
           <Stack className="brand-list">
             {BRANDS.map((b, i) => (
               <Box
@@ -279,7 +281,7 @@ export default function Products() {
       <div className="address">
         <Container>
           <Stack className="address-area">
-            <Box className="title reveal">Our address</Box>
+            <Box className="title reveal">{t("prod.address")}</Box>
             <iframe
               title="Maison Sillage on the map"
               className="map-frame reveal"

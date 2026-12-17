@@ -1,23 +1,27 @@
 import { Box, Container, Stack } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import NavMenu from "./NavMenu";
+import { useI18n } from "../../../lib/i18n";
 
 interface NavbarProps {
   onLogin: () => void;
 }
 
 // Har sahifa uchun sarlavha / title per page
-const TITLES: Record<string, [string, string]> = {
-  products: ["The Wall", "Every pair we carry, in one place"],
-  orders: ["Orders", "Paused, on the way, delivered"],
-  "member-page": ["My Page", "Your details and photo"],
-  help: ["Help", "Terms, answers and a way to reach us"],
-};
+const TITLES = {
+  products: ["page.products", "page.productsSub"],
+  orders: ["page.orders", "page.ordersSub"],
+  "member-page": ["page.member", "page.memberSub"],
+  help: ["page.help", "page.helpSub"],
+} as const;
 
 export default function OtherNavbar({ onLogin }: NavbarProps) {
+  const { t } = useI18n();
   const { pathname } = useLocation();
   const key = pathname.split("/")[1];
-  const [title, sub] = TITLES[key] || ["Maison Sillage", ""];
+  const pair = TITLES[key as keyof typeof TITLES];
+  const title = pair ? t(pair[0]) : "Maison Sillage";
+  const sub = pair ? t(pair[1]) : "";
 
   return (
     <div className="other-navbar">

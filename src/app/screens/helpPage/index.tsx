@@ -13,8 +13,10 @@ import Swal from "sweetalert2";
 import "../../../css/help.css";
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
+import { useI18n } from "../../../lib/i18n";
 
 export default function HelpPage() {
+  const { t, loc } = useI18n();
   const [value, setValue] = React.useState("1");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
@@ -30,7 +32,7 @@ export default function HelpPage() {
     if (!form.name.trim() || !emailOk || form.message.trim().length < 5) {
       Swal.fire({
         icon: "warning",
-        text: "Please fill your name, a valid email and a short message.",
+        text: t("help.fill"),
         confirmButtonColor: "#232323",
       });
       return;
@@ -38,8 +40,8 @@ export default function HelpPage() {
     setForm({ name: "", email: "", message: "" });
     Swal.fire({
       icon: "success",
-      title: "Thanks!",
-      text: "This is a demo, so nothing was sent.",
+      title: t("help.thanks"),
+      text: t("help.demo"),
       confirmButtonColor: "#232323",
     });
   };
@@ -51,9 +53,9 @@ export default function HelpPage() {
           <Box className="help-menu">
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
               <Tabs value={value} onChange={handleChange} aria-label="help tabs" className="table_list">
-                <Tab label="TERMS" value={"1"} />
-                <Tab label="FAQ" value={"2"} />
-                <Tab label="CONTACT" value={"3"} />
+                <Tab label={t("help.terms")} value={"1"} />
+                <Tab label={t("help.faq")} value={"2"} />
+                <Tab label={t("help.contact")} value={"3"} />
               </Tabs>
             </Box>
           </Box>
@@ -62,7 +64,7 @@ export default function HelpPage() {
               <Stack className="rules-box">
                 <Box className="rules-frame">
                   {terms.map((value, number) => (
-                    <p key={number}>{value}</p>
+                    <p key={number}>{loc(value)}</p>
                   ))}
                 </Box>
               </Stack>
@@ -72,10 +74,10 @@ export default function HelpPage() {
                 {faq.map((value, number) => (
                   <Accordion key={number} disableGutters elevation={0}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                      <Typography>{value.question}</Typography>
+                      <Typography>{loc(value.question)}</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                      <Typography>{value.answer}</Typography>
+                      <Typography>{loc(value.answer)}</Typography>
                     </AccordionDetails>
                   </Accordion>
                 ))}
@@ -85,25 +87,25 @@ export default function HelpPage() {
               <Stack className="admin-letter-box">
                 <Stack className="admin-letter-container">
                   <Box className="admin-letter-frame">
-                    <span>Contact us!</span>
-                    <p>Fill out the form below to send a message.</p>
+                    <span>{t("help.contactTitle")}</span>
+                    <p>{t("help.contactSub")}</p>
                   </Box>
                   <form onSubmit={submitHandler} className="admin-letter-frame" noValidate>
                     <div className="admin-input-box">
-                      <label>Your name</label>
-                      <input type="text" name="name" placeholder="Type your name here" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                      <label>{t("help.name")}</label>
+                      <input type="text" name="name" placeholder={t("help.namePh")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                     </div>
                     <div className="admin-input-box">
-                      <label>Your email</label>
-                      <input type="email" name="email" placeholder="Type your email here" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                      <label>{t("help.email")}</label>
+                      <input type="email" name="email" placeholder={t("help.emailPh")} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                     </div>
                     <div className="admin-input-box">
-                      <label>Message</label>
-                      <textarea name="message" placeholder="Your message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}></textarea>
+                      <label>{t("help.message")}</label>
+                      <textarea name="message" placeholder={t("help.messagePh")} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}></textarea>
                     </div>
                     <Box display="flex" justifyContent="flex-end" sx={{ mt: "24px" }}>
                       <Button type="submit" variant="contained" color="primary">
-                        Send
+                        {t("help.send")}
                       </Button>
                     </Box>
                   </form>

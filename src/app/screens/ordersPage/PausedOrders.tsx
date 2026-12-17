@@ -6,20 +6,22 @@ import OrderCard from "./OrderCard";
 import EmptyOrders from "./EmptyOrders";
 import { useAppDispatch, useAppSelector } from "../../hooks";
 import { cancelOrder, payOrder } from "../../slices/orderSlice";
+import { useI18n } from "../../../lib/i18n";
 
 export default function PausedOrders() {
+  const { t } = useI18n();
   const orders = useAppSelector((s) => s.order.orders.filter((o) => o.status === "PAUSE"));
   const dispatch = useAppDispatch();
 
   /** HANDLERS **/
   const cancelHandler = async (id: string) => {
     const res = await Swal.fire({
-      title: "Cancel this order?",
-      text: "The pairs will not go back to your basket.",
+      title: t("ord.cancelTitle"),
+      text: t("ord.cancelText"),
       icon: "question",
       showCancelButton: true,
-      confirmButtonText: "Yes, cancel",
-      cancelButtonText: "Keep it",
+      confirmButtonText: t("ord.cancelYes"),
+      cancelButtonText: t("ord.cancelKeep"),
       confirmButtonColor: "#232323",
     });
     if (res.isConfirmed) dispatch(cancelOrder(id));
@@ -31,7 +33,7 @@ export default function PausedOrders() {
       toast: true,
       position: "top-end",
       icon: "success",
-      title: "Paid (demo). Moved to Process.",
+      title: t("ord.paid"),
       showConfirmButton: false,
       timer: 1800,
     });
@@ -51,7 +53,7 @@ export default function PausedOrders() {
                   className="cancel-button"
                   onClick={() => cancelHandler(order.id)}
                 >
-                  Cancel
+                  {t("ord.cancel")}
                 </Button>
                 <Button
                   variant="contained"
@@ -59,13 +61,13 @@ export default function PausedOrders() {
                   className="pay-button"
                   onClick={() => payHandler(order.id)}
                 >
-                  Payment
+                  {t("ord.pay")}
                 </Button>
               </>
             }
           />
         ))}
-        {orders.length === 0 && <EmptyOrders text="No paused orders. Fill your basket and press Order." />}
+        {orders.length === 0 && <EmptyOrders text={t("ord.emptyPaused")} />}
       </Stack>
     </TabPanel>
   );

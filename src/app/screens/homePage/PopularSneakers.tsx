@@ -2,19 +2,21 @@ import { Box, Container, Stack } from "@mui/material";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import { useHistory } from "react-router-dom";
 import { fullName, imageUrl, products } from "../../../lib/data/products";
+import { useI18n } from "../../../lib/i18n";
 
 // Eng ko'p ko'rilgan 4 tasi / the 4 most viewed
 const list = products.slice().sort((a, b) => b.views - a.views).slice(0, 4);
 
 export default function PopularSneakers() {
+  const { t, loc } = useI18n();
   const history = useHistory();
 
   return (
     <div className="popular-dishes-frame">
       <Container>
         <Stack className="popular-section">
-          <Box className="category-title reveal">Popular Sneakers</Box>
-          <Box className="category-sub reveal d1">The pairs people open the most</Box>
+          <Box className="category-title reveal">{t("popular.title")}</Box>
+          <Box className="category-sub reveal d1">{t("popular.sub")}</Box>
           <Stack className="cards-frame">
             {list.length !== 0 ? (
               list.map((p, index) => (
@@ -35,7 +37,7 @@ export default function PopularSneakers() {
                         <VisibilityOutlinedIcon sx={{ fontSize: 18, ml: "5px" }} />
                       </span>
                     </Stack>
-                    <span className="card-desc">{p.desc}</span>
+                    <span className="card-desc">{loc(p.desc)}</span>
                   </Stack>
                 </Stack>
               ))

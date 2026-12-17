@@ -3,6 +3,7 @@ import reduxLogger from "redux-logger";
 import basketReducer from "./slices/basketSlice";
 import orderReducer from "./slices/orderSlice";
 import memberReducer from "./slices/memberSlice";
+import uiReducer from "./slices/uiSlice";
 
 const STORAGE_KEY = "sillage-react-state";
 
@@ -10,7 +11,11 @@ const STORAGE_KEY = "sillage-react-state";
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : undefined;
+    if (!raw) return undefined;
+    const saved = JSON.parse(raw);
+    // eski holatda "ui" yo'q bo'lishi mumkin / older saved state may lack "ui"
+    if (!saved.ui) delete saved.ui;
+    return saved;
   } catch {
     return undefined;
   }
@@ -26,6 +31,7 @@ export const store = configureStore({
     basket: basketReducer,
     order: orderReducer,
     member: memberReducer,
+    ui: uiReducer,
   },
   preloadedState: loadState(),
 });

@@ -6,7 +6,7 @@
 
 .homepage .static-frame {
   width: 100%;
-  background: var(--ink);
+  background: var(--band);
 }
 
 .homepage .static-frame .info {
@@ -53,11 +53,11 @@
 .homepage .active-users-frame {
   width: 100%;
   padding: 90px 0;
-  background: #fff;
+  background: var(--paper);
 }
 
 .homepage .new-products-frame {
-  background: #faf9f6;
+  background: var(--paper-alt);
 }
 
 .homepage .popular-section,
@@ -79,7 +79,7 @@
   cursor: pointer;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.7s var(--ease);
 }
@@ -141,12 +141,12 @@
   cursor: pointer;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.7s var(--ease);
 }
 
 .homepage .new-products-frame .card-img {
-  background: #fff;
+  background: var(--photo);
 }
 
 .homepage .product-sale {
@@ -164,7 +164,7 @@
 
 .homepage .product-detail {
   padding: 14px 18px 18px;
-  border-top: 1px solid #f1ede6;
+  border-top: 1px solid var(--line-soft);
   gap: 8px;
 }
 
@@ -203,7 +203,7 @@
 .homepage .ads-restaurant-frame {
   width: 100%;
   padding: 90px 0 0;
-  background: var(--ink);
+  background: var(--band);
   overflow: hidden;
 }
 
@@ -258,7 +258,7 @@
   width: 220px;
   height: 150px;
   border-radius: var(--radius);
-  background: #f4f1eb;
+  background: var(--photo-tile);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -283,7 +283,7 @@
   padding: 26px 22px 24px;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s, opacity 0.7s var(--ease);
 }
 
@@ -296,7 +296,7 @@
 /* 1-o'rin: oltin ramka va iliq fon / first place: gold frame and warm background */
 .homepage .active-users-frame .collector-card.top-one {
   border-color: var(--gold);
-  background: linear-gradient(180deg, #fbf6ee 0%, #fff 55%);
+  background: linear-gradient(180deg, var(--gold-wash) 0%, var(--paper) 55%);
   box-shadow: 0 26px 54px -34px rgba(168, 131, 78, 0.85);
 }
 
@@ -330,11 +330,11 @@
   font-size: 30px;
   font-weight: 600;
   color: #fff;
-  box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line);
 }
 
 .homepage .top-one .avatar {
-  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--gold);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--gold);
 }
 
 .homepage .avatar img {
@@ -376,9 +376,9 @@
 }
 
 .homepage .collector-badge.investor {
-  background: var(--ink);
+  background: var(--fill);
   border-color: var(--ink);
-  color: var(--cream);
+  color: var(--on-fill);
 }
 
 .homepage .collector-label {
@@ -402,7 +402,7 @@
   height: 6px;
   margin-top: 10px;
   border-radius: 999px;
-  background: #f1ece4;
+  background: var(--line-soft);
   overflow: hidden;
 }
 
@@ -426,8 +426,8 @@
   padding: 12px 0;
   flex-direction: row !important;
   justify-content: space-around;
-  border-top: 1px solid #f1ece4;
-  border-bottom: 1px solid #f1ece4;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .homepage .collector-stats div {
@@ -456,7 +456,7 @@
 .homepage .events-frame {
   width: 100%;
   padding: 90px 0 100px;
-  background: #faf9f6;
+  background: var(--paper-alt);
   overflow: hidden;
 }
 
@@ -473,7 +473,7 @@
   width: 420px !important;
   border-radius: 18px;
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   opacity: 0.45;
   transform: scale(0.94);
@@ -547,7 +547,7 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--ink);
-  background: #fff;
+  background: var(--paper);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -555,8 +555,8 @@
 }
 
 .round-btn:hover {
-  background: var(--ink);
-  color: #fff;
+  background: var(--fill);
+  color: var(--on-fill);
   transform: scale(1.06);
 }
 

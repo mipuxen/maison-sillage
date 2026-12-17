@@ -3,6 +3,7 @@ import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOu
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import { collectors } from "../../../lib/data/collectors";
 import { initials, money } from "../../../lib/format";
+import { useI18n } from "../../../lib/i18n";
 
 // Burak'dagi "Active Users" / Burak's "Active Users"
 // Ko'p sarflagan yuqorida / the biggest spender comes first
@@ -11,13 +12,14 @@ const topSpent = ranked.length ? ranked[0].spent : 1;
 const totalSpent = ranked.reduce((sum, c) => sum + c.spent, 0);
 
 export default function TopCollectors() {
+  const { t, loc } = useI18n();
   return (
     <div className="active-users-frame">
       <Container>
         <Stack className="main">
-          <Box className="category-title reveal">Top Collectors</Box>
+          <Box className="category-title reveal">{t("col.title")}</Box>
           <Box className="category-sub reveal d1">
-            The ones who spent the most on the wall · {money(totalSpent)} together
+            {t("col.sub", { total: money(totalSpent) })}
           </Box>
           <Stack className="cards-frame">
             {ranked.length !== 0 ? (
@@ -43,13 +45,13 @@ export default function TopCollectors() {
                     <Stack className="collector-badges">
                       {c.investor ? (
                         <span className="collector-badge investor">
-                          <WorkspacePremiumOutlinedIcon sx={{ fontSize: 14 }} /> Investor
+                          <WorkspacePremiumOutlinedIcon sx={{ fontSize: 14 }} /> {t("col.investor")}
                         </span>
                       ) : null}
-                      <span className="collector-badge">Collector</span>
+                      <span className="collector-badge">{t("col.collector")}</span>
                     </Stack>
 
-                    <span className="collector-label">Total spent</span>
+                    <span className="collector-label">{t("col.spent")}</span>
                     <span className="collector-spent">{money(c.spent)}</span>
                     <div className="collector-bar" aria-hidden="true">
                       <span style={{ width: `${share}%` }} />
@@ -58,14 +60,14 @@ export default function TopCollectors() {
                     <Stack className="collector-stats">
                       <div>
                         <strong>{c.pairs}</strong>
-                        <span>pairs</span>
+                        <span>{t("col.pairs")}</span>
                       </div>
                       <div>
                         <strong>{money(perPair)}</strong>
-                        <span>avg / pair</span>
+                        <span>{t("col.avg")}</span>
                       </div>
                     </Stack>
-                    <p className="collector-note">{c.note}</p>
+                    <p className="collector-note">{loc(c.note)}</p>
                   </Stack>
                 );
               })

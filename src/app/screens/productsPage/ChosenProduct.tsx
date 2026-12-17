@@ -18,6 +18,7 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
+import { useI18n } from "../../../lib/i18n";
 
 // productId o'zgarganda holat (o'lcham, rasm) yangidan boshlansin uchun key ishlatiladi.
 // A key resets the state (size, slider) when productId changes.
@@ -27,6 +28,7 @@ export default function ChosenProduct() {
 }
 
 function ChosenProductView({ productId }: { productId: string }) {
+  const { t, loc } = useI18n();
   const product = productById[productId];
   const history = useHistory();
   const dispatch = useAppDispatch();
@@ -39,9 +41,9 @@ function ChosenProductView({ productId }: { productId: string }) {
     return (
       <Container>
         <Box className="no-data" sx={{ minHeight: 400 }}>
-          This pair is not on the wall.
+          {t("chosen.notFound")}
           <Button variant="contained" onClick={() => history.push("/products")}>
-            Back to products
+            {t("chosen.back")}
           </Button>
         </Box>
       </Container>
@@ -65,7 +67,7 @@ function ChosenProductView({ productId }: { productId: string }) {
       toast: true,
       position: "top-end",
       icon: "success",
-      title: `${fullName(product)} · EU ${size} added`,
+      title: t("chosen.added", { name: fullName(product), size }),
       showConfirmButton: false,
       timer: 1600,
     });
@@ -75,7 +77,7 @@ function ChosenProductView({ productId }: { productId: string }) {
     <div className="chosen-product">
       <Container>
         <Link to="/products" className="back-link">
-          <ArrowBackIcon sx={{ fontSize: 18 }} /> All products
+          <ArrowBackIcon sx={{ fontSize: 18 }} /> {t("chosen.all")}
         </Link>
       </Container>
       <Container className="product-container">
@@ -123,7 +125,7 @@ function ChosenProductView({ productId }: { productId: string }) {
           <Box className="info-box">
             <span className="resto-name">{product.brand}</span>
             <strong className="product-name">{product.name}</strong>
-            <span className="product-color">{product.color}</span>
+            <span className="product-color">{loc(product.color)}</span>
             <Box className="rating-box">
               <Rating name="read-only" value={4.5} precision={0.5} readOnly size="small" />
               <div className="product-view">
@@ -131,15 +133,15 @@ function ChosenProductView({ productId }: { productId: string }) {
                 <span>{product.views}</span>
               </div>
             </Box>
-            <p className="product-desc">{product.desc}</p>
+            <p className="product-desc">{loc(product.desc)}</p>
             <ul className="product-materials">
-              {product.materials.map((m) => (
+              {loc(product.materials).map((m) => (
                 <li key={m}>{m}</li>
               ))}
             </ul>
 
             <div className={sizeError && !size ? "size-label error" : "size-label"}>
-              {sizeError && !size ? "Please pick a size" : "Size (EU)"}
+              {sizeError && !size ? t("chosen.sizeError") : t("chosen.size")}
             </div>
             <SizePicker
               value={size}
@@ -151,12 +153,12 @@ function ChosenProductView({ productId }: { productId: string }) {
 
             <Divider height="1" width="100%" bg="#ebe6de" />
             <div className="product-price">
-              <span>Price:</span>
+              <span>{t("chosen.price")}</span>
               <span>{money(product.price)}</span>
             </div>
             <div className="button-box">
               <Button variant="contained" color="primary" onClick={addHandler}>
-                Add to basket
+                {t("chosen.add")}
               </Button>
             </div>
           </Box>
@@ -165,7 +167,7 @@ function ChosenProductView({ productId }: { productId: string }) {
 
       {related.length !== 0 ? (
         <Container className="related">
-          <Box className="category-title reveal">You may also like</Box>
+          <Box className="category-title reveal">{t("chosen.like")}</Box>
           <Stack className="related-list">
             {related.map((p) => (
               <Link key={p.id} to={`/products/${p.id}`} className="related-card">
