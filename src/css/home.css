@@ -277,7 +277,9 @@
 /** TOP COLLECTORS **/
 
 .homepage .active-users-frame .card {
+  position: relative;
   align-items: center;
+  text-align: center;
   padding: 32px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
@@ -290,8 +292,9 @@
 }
 
 .homepage .avatar {
-  width: 92px;
-  height: 92px;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -304,6 +307,65 @@
   margin-top: 16px;
   font-size: 18px;
   font-weight: 600;
+}
+
+.homepage .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.homepage .active-users-frame .card:hover .avatar img {
+  transform: scale(1.06);
+}
+
+/* 1-o'rin: oltin ramka / first place: gold frame */
+.homepage .active-users-frame .card.top-one {
+  border-color: var(--gold);
+  box-shadow: 0 24px 50px -34px rgba(168, 131, 78, 0.8);
+}
+
+.homepage .active-users-frame .card.top-one .avatar {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--gold);
+}
+
+.homepage .collector-rank {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: "Roboto Serif", Georgia, serif;
+  font-size: 20px;
+  color: #c9bba5;
+}
+
+.homepage .collector-badge {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.homepage .collector-spent {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.homepage .collector-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
 .homepage .member-pairs {
